@@ -196,6 +196,12 @@ unless contact_page.include?('<section id="contact-details" class="highlight">')
        contact_page.include?('id="inquiry-company"')
   raise "Composed contact details and full form were not rendered"
 end
+%w[x linkedin facebook bluesky github].each do |network|
+  link = contact_page.match(/<a [^>]*class="[^"]*social-link--#{network}[^"]*"[^>]*>(.*?)<\/a>/m)
+  unless link && link[1].include?('<svg class="icon"')
+    raise "Contact #{network} link did not render its inline icon"
+  end
+end
 
 unless home_page.include?('<section id="packages" class="highlight">') &&
        home_page.include?('<div class="component-grid grid" style="--grid-columns: 3">')
